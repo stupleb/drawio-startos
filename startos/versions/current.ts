@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '32.7.7:0',
+  version: '32.7.10:0',
   releaseNotes: {
     en_US:
-      'Updated draw.io to 32.7.7, which adds connection points to many more shapes and keeps link tooltips open while you move to them, and removes the laser pointer from presentation mode. Full list of changes: https://github.com/jgraph/drawio/blob/v32.7.7/ChangeLog',
+      'Updated draw.io to 32.7.10. In Nextcloud, Ctrl+S saves without closing the diagram and new blank diagrams are saved; SVG export gains an Optimize option for smaller files. Full list of changes: https://github.com/jgraph/drawio/blob/v32.7.10/ChangeLog',
     es_ES:
-      'draw.io actualizado a 32.7.7, que añade puntos de conexión a muchas más formas y mantiene abiertas las descripciones con enlaces mientras te acercas a ellas, y elimina el puntero láser del modo de presentación. Lista completa de cambios: https://github.com/jgraph/drawio/blob/v32.7.7/ChangeLog',
+      'draw.io actualizado a 32.7.10. En Nextcloud, Ctrl+S guarda sin cerrar el diagrama y los diagramas nuevos en blanco se guardan; la exportación SVG añade la opción Optimizar para archivos más pequeños. Lista completa de cambios: https://github.com/jgraph/drawio/blob/v32.7.10/ChangeLog',
     de_DE:
-      'draw.io auf 32.7.7 aktualisiert, mit Verbindungspunkten für viele weitere Formen und Tooltips mit Links, die offen bleiben, während du dich zu ihnen bewegst; der Laserpointer im Präsentationsmodus entfällt. Vollständige Liste der Änderungen: https://github.com/jgraph/drawio/blob/v32.7.7/ChangeLog',
+      'draw.io auf 32.7.10 aktualisiert. In Nextcloud speichert Strg+S, ohne das Diagramm zu schließen, und neue leere Diagramme werden gespeichert; der SVG-Export erhält die Option Optimieren für kleinere Dateien. Vollständige Liste der Änderungen: https://github.com/jgraph/drawio/blob/v32.7.10/ChangeLog',
     pl_PL:
-      'Zaktualizowano draw.io do 32.7.7, który dodaje punkty połączeń do wielu kolejnych kształtów i utrzymuje otwarte podpowiedzi z linkami, gdy przesuwasz się do nich, oraz usuwa wskaźnik laserowy z trybu prezentacji. Pełna lista zmian: https://github.com/jgraph/drawio/blob/v32.7.7/ChangeLog',
+      'Zaktualizowano draw.io do 32.7.10. W Nextcloud Ctrl+S zapisuje bez zamykania diagramu, a nowe puste diagramy są zapisywane; eksport SVG zyskuje opcję Optymalizuj dla mniejszych plików. Pełna lista zmian: https://github.com/jgraph/drawio/blob/v32.7.10/ChangeLog',
     fr_FR:
-      'draw.io mis à jour vers la version 32.7.7, qui ajoute des points de connexion à de nombreuses autres formes et garde ouvertes les infobulles contenant des liens pendant que vous vous en approchez, et supprime le pointeur laser du mode présentation. Liste complète des changements : https://github.com/jgraph/drawio/blob/v32.7.7/ChangeLog',
+      "draw.io mis à jour vers la version 32.7.10. Dans Nextcloud, Ctrl+S enregistre sans fermer le diagramme et les nouveaux diagrammes vierges sont enregistrés ; l'export SVG gagne l'option Optimiser pour des fichiers plus petits. Liste complète des changements : https://github.com/jgraph/drawio/blob/v32.7.10/ChangeLog",
   },
   migrations: {
     up: async ({ effects }) => {},
