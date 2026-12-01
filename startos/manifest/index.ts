@@ -13,7 +13,7 @@ export const manifest = setupManifest({
   volumes: ['startos'],
   images: {
     drawio: {
-      source: { dockerTag: 'jgraph/drawio:32.7.7' },
+      source: { dockerTag: 'jgraph/drawio:32.7.10' },
       arch: ['x86_64', 'aarch64'],
     },
   },
