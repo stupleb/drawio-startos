@@ -52,9 +52,8 @@ takes effect through a restart; the Set Primary URL action restarts a running se
 for that reason. The entrypoint also creates a self-signed keystore and a Tomcat HTTPS
 connector on port 8443, which the package does not expose.
 
-Two log lines at every start are expected and harmless: Tomcat's WARNING that the
-context path `[/]` "has been changed to []" (from upstream's `server.xml` edit), and
-the entrypoint's printout of both startup scripts.
+The entrypoint prints both startup scripts to the log at every start; that is
+expected.
 
 ## Volume and Data Layout
 
