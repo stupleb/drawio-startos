@@ -52,8 +52,8 @@ takes effect through a restart; the Set Primary URL action restarts a running se
 for that reason. The entrypoint also creates a self-signed keystore and a Tomcat HTTPS
 connector on port 8443, which the package does not expose.
 
-The entrypoint prints both startup scripts to the log at every start; that is
-expected.
+The entrypoint prints both startup scripts, and the address embeds load the viewer
+from, to the log at every start; that is expected.
 
 ## Volume and Data Layout
 
@@ -85,6 +85,10 @@ restarts to pick it up. It reaches draw.io as environment variables:
 | `DRAWIO_BASE_URL`     | The address in use. Used in HTML exports, embed code and editor links                |
 | `DRAWIO_LIGHTBOX_URL` | The address in use. Used for viewer links (File → Publish → Link…)                   |
 
+When the address in use is HTTPS, the upstream entrypoint also points
+`DRAWIO_VIEWER_URL` at it, so embed code (File → Embed → HTML) loads the viewer
+script, and the shapes, styles and language files it reads, from this service.
+
 `DRAWIO_SERVER_URL` must stay set: given only `DRAWIO_BASE_URL`, the upstream
 entrypoint derives an absolute server URL from it, and the editor then sends its own
 requests to the primary address even when opened from another one.
@@ -109,9 +113,9 @@ The package exposes one HTTP interface. The server has no login: anyone who can
 reach an address can use the editor, though there is nothing stored for them to
 read.
 
-| Interface | ID   | Type | Port | Protocol | Serves                                                                                                                                                                      |
-| --------- | ---- | ---- | ---- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Web UI    | `ui` | `ui` | 8080 | HTTP     | The editor; the viewer behind share links (`/?lightbox=1`); the viewer script HTML exports load (`/js/viewer-static.min.js`); the embed mode Nextcloud frames (`/?embed=1`) |
+| Interface | ID   | Type | Port | Protocol | Serves                                                                                                                                                                                                                                                                  |
+| --------- | ---- | ---- | ---- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web UI    | `ui` | `ui` | 8080 | HTTP     | The editor; the viewer behind share links (`/?lightbox=1`); the viewer script that HTML exports and embed code load (`/js/viewer-static.min.js`), with the shapes, styles and language files it reads open to every site; the embed mode Nextcloud frames (`/?embed=1`) |
 
 Tomcat's HTTPS port, 8443, is not exposed. Two upstream endpoints fetch URLs
 server-side: `/proxy` is switched off (the upstream default, `ENABLE_DRAWIO_PROXY`
