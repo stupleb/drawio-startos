@@ -36,10 +36,11 @@ a rebuild of the same version picks up the newer bytes.
    `jgraph/drawio:X.Y.Z`.
 2. In `startos/versions/current.ts`, set `version` to `X.Y.Z:0` and rewrite the
    release notes for the new range, linking the upstream releases page.
-3. Check the upstream entrypoint for changed environment variables before
-   building — the package drives it through `DRAWIO_SERVER_URL`,
-   `DRAWIO_BASE_URL` and `DRAWIO_LIGHTBOX_URL`:
+3. Check the upstream entrypoint and startup-script builder for changed
+   environment variables before building — the package drives them through
+   `DRAWIO_SERVER_URL`, `DRAWIO_BASE_URL` and `DRAWIO_LIGHTBOX_URL`:
 
    ```bash
-   curl -s https://raw.githubusercontent.com/jgraph/docker-drawio/dev/main/docker-entrypoint.sh | less
+   curl -s https://raw.githubusercontent.com/jgraph/drawio/vX.Y.Z/src/main/server/selfhost/entrypoint.sh | less
+   curl -s https://raw.githubusercontent.com/jgraph/drawio/vX.Y.Z/src/main/server/selfhost/preconfig.mjs | less
    ```
