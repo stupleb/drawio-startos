@@ -38,22 +38,24 @@ affiliated with or endorsed by draw.io Ltd, which owns the draw.io name and logo
 The package runs draw.io's official image unmodified, with its own entrypoint, in one
 subcontainer.
 
-| Property      | Value                                                            |
-| ------------- | ---------------------------------------------------------------- |
-| Image         | `jgraph/drawio`, upstream, unmodified                            |
-| Architectures | x86_64, aarch64                                                  |
-| Entrypoint    | upstream `docker-entrypoint.sh`, then Tomcat (`catalina.sh run`) |
-| User          | the image's `tomcat` user                                        |
-| Subcontainer  | `drawio-sub`, running the daemon `primary`                       |
+| Property      | Value                                                                       |
+| ------------- | --------------------------------------------------------------------------- |
+| Image         | `jgraph/drawio`, upstream, unmodified                                       |
+| Architectures | x86_64, aarch64                                                             |
+| Entrypoint    | upstream `entrypoint.sh` under `dumb-init`, then draw.io's server (workerd) |
+| User          | the image's `tomcat` user                                                   |
+| Subcontainer  | `drawio-sub`, running the daemon `primary`                                  |
 
-On every start the entrypoint regenerates the editor's startup scripts
-(`js/PreConfig.js`, `js/PostConfig.js`) from environment variables, so a setting only
-takes effect through a restart; the Set Primary URL action restarts a running service
-for that reason. The entrypoint also creates a self-signed keystore and a Tomcat HTTPS
-connector on port 8443, which the package does not expose.
+The server builds the editor's startup scripts (`js/PreConfig.js`,
+`js/PostConfig.js`) from its environment variables, which it reads when it starts, so
+a setting only takes effect through a restart; the Set Primary URL action restarts a
+running service for that reason. At every start the entrypoint also makes a
+self-signed certificate for an HTTPS port, 8443, which the package does not expose.
 
-The entrypoint prints both startup scripts, and the address embeds load the viewer
-from, to the log at every start; that is expected.
+The log shows a few notices at every start: the self-signed certificate of port 8443,
+the addresses `/proxy` and embeds refuse to fetch, and that the server sees no public
+IPv4 address on its interfaces. At the first page load it adds where embeds load the
+viewer from. All of these are expected.
 
 ## Volume and Data Layout
 
@@ -85,7 +87,7 @@ restarts to pick it up. It reaches draw.io as environment variables:
 | `DRAWIO_BASE_URL`     | The address in use. Used in HTML exports, embed code and editor links                |
 | `DRAWIO_LIGHTBOX_URL` | The address in use. Used for viewer links (File → Publish → Link…)                   |
 
-When the address in use is HTTPS, the upstream entrypoint also points
+When the address in use is HTTPS, draw.io's server also points
 `DRAWIO_VIEWER_URL` at it, so embed code (File → Embed → HTML) loads the viewer
 script, and the shapes, styles and language files it reads, from this service.
 
@@ -117,7 +119,7 @@ read.
 | --------- | ---- | ---- | ---- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Web UI    | `ui` | `ui` | 8080 | HTTP     | The editor; the viewer behind share links (`/?lightbox=1`); the viewer script that HTML exports and embed code load (`/js/viewer-static.min.js`), with the shapes, styles and language files it reads open to every site; the embed mode Nextcloud frames (`/?embed=1`) |
 
-Tomcat's HTTPS port, 8443, is not exposed. Two upstream endpoints fetch URLs
+The image's HTTPS port, 8443, is not exposed. Two upstream endpoints fetch URLs
 server-side: `/proxy` is switched off (the upstream default, `ENABLE_DRAWIO_PROXY`
 unset) and answers 404; `/embed2.js?fetch=` fetches only public addresses, refusing
 private, loopback, link-local and `.local` ones.
@@ -155,10 +157,9 @@ draw.io keeps running on the preferred address.
 
 One check reports whether the editor is being served.
 
-**Web Interface** (`primary`) checks that port 8080 is listening. Tomcat opens it only
-after the editor has deployed, so a listening port means the editor is being served.
-Startup takes a few seconds. A failure that lasts means Tomcat did not start: look for
-a Java exception in the log.
+**Web Interface** (`primary`) checks that port 8080 is listening. The server opens it
+once it is ready to serve the editor, within a second of the start. A failure
+that lasts means the server did not start: the last lines of the log say why.
 
 ## Backups and Restore
 
@@ -193,10 +194,9 @@ listed because the hosted draw.io at app.diagrams.net behaves differently.
    Export as → PDF uses the browser's print dialog, and PNG, JPEG and SVG export are
    rendered in the browser.
 5. **No login.** Anyone who can reach one of its addresses can use the editor.
-6. **A new primary URL can lag in an open browser.** The startup scripts are served
-   without cache headers, so a browser that loaded draw.io recently may keep
-   exporting with the old address after it changes. Reloading the page fetches the
-   new one.
+6. **A new primary URL reaches an open editor only on reload.** The editor reads its
+   startup scripts when the page loads, so one that was already open keeps exporting
+   with the old address until it is reloaded.
 7. **URL proxy off.** With `/proxy` disabled, importing an image by URL from a site
    that does not allow cross-origin requests fails; downloading it and inserting the
    file works.

@@ -23,7 +23,6 @@ export const main = sdk.setupMain(async ({ effects }) => {
       'drawio-sub',
     ),
     exec: { command: sdk.useEntrypoint(), env },
-    // Tomcat opens the port only after the editor has deployed.
     ready: {
       display: i18n('Web Interface'),
       fn: () =>
